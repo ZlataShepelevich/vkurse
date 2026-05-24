@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-size='70' text-anchor='middle' fill='%23ff00c7'%3EVK%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+    <title>VKурсе</title>
+    <style>
+        /* reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body, div, span, h1, h2, h3, p, a, img, button, header, footer, main {
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+        body {
+            line-height: 1;
+        }
+
+        /* theme */
+        :root {
+            --vk-bg: #0f0f0f;
+            --vk-bg-card: #222222;
+            --vk-border: #3a3a3a;
+            --vk-text: #f5f5eb;
+            --vk-text-muted: #b8b8b0;
+            --vk-accent: #ff00c7;
+            --vk-accent-2: #02ff33;
+            --vk-radius-lg: 20px;
+            --vk-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+            --vk-font: "Finlandica", system-ui, -apple-system, sans-serif;
+            --vk-space-md: 1rem;
+            --vk-space-lg: 1.5rem;
+            --vk-header-h: 72px;
+            --vk-max-content: 1100px;
+        }
+
+        body {
+            background: var(--vk-bg);
+            color: var(--vk-text);
+            font-family: var(--vk-font);
+            cursor: default;
+        }
+
+        #fon-img {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .app-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(15, 15, 15, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--vk-border);
+        }
+
+        .app-nav__inner {
+            max-width: var(--vk-max-content);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--vk-space-md);
+            padding: 0.65rem var(--vk-space-md);
+            min-height: var(--vk-header-h);
+        }
+
+        .app-nav__links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            align-items: center;
+        }
+
+        .app-nav__link {
+            font-family: var(--vk-font);
+            font-size: 0.95rem;
+            color: var(--vk-text-muted);
+            text-decoration: none;
+            padding: 0.35rem 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .app-nav__link:hover {
+            color: var(--vk-accent-2);
+            background: rgba(2, 255, 51, 0.08);
+        }
+
+        .app-shell {
+            max-width: var(--vk-max-content);
+            margin: 0 auto;
+            padding: calc(var(--vk-header-h) + 1.5rem) var(--vk-space-md) var(--vk-space-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: var(--vk-bg-card);
+            border: 1px solid var(--vk-border);
+            border-radius: var(--vk-radius-lg);
+            padding: var(--vk-space-lg);
+            box-shadow: var(--vk-shadow);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            background: rgba(255, 0, 199, 0.2);
+            color: var(--vk-accent);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--vk-accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .main-hero__lead {
+            font-size: 1.2rem;
+            color: var(--vk-accent-2);
+            margin-bottom: 0.8rem;
+        }
+
+        .main-hero__text {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--vk-text);
+            margin-bottom: 0.8rem;
+        }
+
+        .main-hero__text--muted {
+            color: var(--vk-text-muted);
+        }
+
+        .btn {
+            font-family: var(--vk-font);
+            font-size: 1rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            background: var(--vk-bg-card);
+            color: var(--vk-text);
+            box-shadow: var(--vk-shadow);
+        }
+
+        .btn--accent {
+            background: linear-gradient(135deg, rgba(255, 0, 199, 0.2), rgba(2, 255, 51, 0.15));
+            border-color: var(--vk-accent);
+        }
+
+        .btn--accent:hover {
+            box-shadow: 0 0 12px rgba(2, 255, 51, 0.25);
+            border-color: var(--vk-accent-2);
+        }
+
+        .app-footer {
+            margin-top: 2rem;
+            padding: var(--vk-space-lg) var(--vk-space-md);
+            background: rgba(8, 8, 8, 0.94);
+            border-top: 1px solid var(--vk-border);
+            font-family: var(--vk-font);
+            color: var(--vk-text-muted);
+            font-size: 0.875rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-footer a {
+            color: var(--vk-accent-2);
+            text-decoration: none;
+        }
+
+        .main-hero__card {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .main-hero__actions {
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .app-nav__inner {
+                flex-wrap: wrap;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img id="fon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E" alt="">
+
+    <header class="app-nav">
+        <div class="app-nav__inner">
+            <div style="font-weight: 700; font-size: 1.4rem; color: var(--vk-accent);">VKурсе</div>
+            <div class="app-nav__links">
+                <a href="#" class="app-nav__link" data-page="main">Главная</a>
+                <a href="#" class="app-nav__link" data-page="courses">Курсы</a>
+                <a href="#" class="app-nav__link" data-page="profile">Профиль</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-shell" id="appShell">
+        <section class="card card--full main-hero__card">
+            <div class="main-hero__content">
+                <span class="badge">VKурсе</span>
+                <h1>VKурсе</h1>
+                <p class="main-hero__lead">Приложение для вашего обучения</p>
+                <p class="main-hero__text">VKурсе создано для удобного и эффективного обучения. Здесь вы найдете все необходимые ресурсы, материалы и инструменты для усвоения новых знаний. Приложение позволяет легко организовывать учебные задания, отслеживать прогресс и взаимодействовать с преподавателями.</p>
+                <p class="main-hero__text main-hero__text--muted">С VKурсе ваш образовательный процесс станет более интересным, доступным и удобным, независимо от уровня подготовки и предметной области.</p>
+                <div class="main-hero__actions">
+                    <button type="button" class="btn btn--accent" id="coursesBtn">Перейти к курсам</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <script>
+        (function() {
+            // данные для страниц
+            const coursesData = [
+                { title: "Введение в веб-разработку", desc: "HTML, CSS, основы JS, адаптив", teacher: "Елена Прекрасная" },
+                { title: "UX/UI для начинающих", desc: "Принципы интерфейсов, прототипирование", teacher: "Михаил Дизайн" },
+                { title: "Python и анализ данных", desc: "Pandas, визуализация, основы статистики", teacher: "Анна Data" }
+            ];
+
+            const profileData = {
+                name: "Алексей Студент",
+                email: "student@vkurse.demo",
+                group: "ИС-21",
+                completed: 5,
+                total: 12
+            };
+
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>]/g, function(m) {
+                    if (m === '&') return '&amp;';
+                    if (m === '<') return '&lt;';
+                    if (m === '>') return '&gt;';
+                    return m;
+                });
+            }
+
+            function renderMain() {
+                return `
+                    <section class="card card--full main-hero__card">
+                        <div class="main-hero__content">
+                            <span class="badge">VKурсе</span>
+                            <h1>VKурсе</h1>
+                            <p class="main-hero__lead">Приложение для вашего обучения</p>
+                            <p class="main-hero__text">VKурсе создано для удобного и эффективного обучения. Здесь вы найдете все необходимые ресурсы, материалы и инструменты для усвоения новых знаний. Приложение позволяет легко организовывать учебные задания, отслеживать прогресс и взаимодействовать с преподавателями.</p>
+                            <p class="main-hero__text main-hero__text--muted">С VKурсе ваш образовательный процесс станет более интересным, доступным и удобным, независимо от уровня подготовки и предметной области.</p>
+                            <div class="main-hero__actions">
+                                <button type="button" class="btn btn--accent" id="coursesBtn">Перейти к курсам</button>
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }
+
+            function renderCourses() {
+                let html = `<div style="margin-bottom: 1.5rem;"><h1 style="font-size: 1.8rem; margin-bottom: 0;">📚 Курсы</h1></div>`;
+                html += `<div style="display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">`;
+                coursesData.forEach(course => {
+                    html += `
+                        <div style="background: #222; border: 1px solid #3a3a3a; border-radius: 14px; padding: 1rem;">
+                            <h3 style="color: #ff00c7; margin-bottom: 0.35rem;">${escapeHtml(course.title)}</h3>
+                            <p style="font-size: 0.9rem; color: #b8b8b0;">${escapeHtml(course.desc)}</p>
+                            <p style="font-size: 0.85rem; margin-top: 0.5rem;">👩‍🏫 ${escapeHtml(course.teacher)}</p>
+                            <button class="btn" style="margin-top: 0.75rem; padding: 0.3rem 0.8rem; font-size: 0.85rem;" disabled>Подробнее (демо)</button>
+                        </div>
+                    `;
+                });
+                html += `</div><p class="main-hero__text--muted" style="margin-top: 1.5rem; text-align: center;">🔍 В демо-версии кнопки неактивны</p>`;
+                return html;
+            }
+
+            function renderProfile() {
+                return `
+                    <div style="max-width: 560px; margin: 0 auto;">
+                        <div class="card">
+                            <div style="text-align: center;">
+                                <div style="width: 70px; height: 70px; background: #2a2a2a; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 0.5rem;">👤</div>
+                                <h2 style="color: #ff00c7;">${escapeHtml(profileData.name)}</h2>
+                                <span class="badge">Студент</span>
+                            </div>
+                            <table style="width: 100%; margin-top: 1rem; border-collapse: collapse;">
+                                <tr><td style="padding: 0.5rem; border-bottom: 1px solid #3a3a3a; color: #b8b8b0;">Email</td><td style="padding: 0.5rem; border-bottom: 1px solid #3a3a3a;">${escapeHtml(profileData.email)}</td></tr>
+                                <tr><td style="padding: 0.5rem; border-bottom: 1px solid #3a3a3a; color: #b8b8b0;">Группа</td><td style="padding: 0.5rem; border-bottom: 1px solid #3a3a3a;">${escapeHtml(profileData.group)}</td></tr>
+                                <tr><td style="padding: 0.5rem; color: #b8b8b0;">Пройдено уроков</td><td style="padding: 0.5rem;">${profileData.completed} / ${profileData.total}</td></tr>
+                            </table>
+                            <div style="margin-top: 1.5rem; text-align: center;">
+                                <button class="btn btn--accent" id="backToMainFromProfile" style="padding: 0.4rem 1rem;">На главную</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const appShell = document.getElementById('appShell');
+            let currentPage = 'main';
+
+            function updatePage() {
+                if (!appShell) return;
+                if (currentPage === 'main') {
+                    appShell.innerHTML = renderMain();
+                    const btn = document.getElementById('coursesBtn');
+                    if (btn) btn.addEventListener('click', () => { currentPage = 'courses'; updatePage(); });
+                } else if (currentPage === 'courses') {
+                    appShell.innerHTML = renderCourses();
+                } else if (currentPage === 'profile') {
+                    appShell.innerHTML = renderProfile();
+                    const backBtn = document.getElementById('backToMainFromProfile');
+                    if (backBtn) backBtn.addEventListener('click', () => { currentPage = 'main'; updatePage(); });
+                }
+                // обновляем активную ссылку
+                document.querySelectorAll('.app-nav__link').forEach(link => {
+                    const page = link.getAttribute('data-page');
+                    if (page === currentPage) {
+                        link.style.color = '#02ff33';
+                        link.style.background = 'rgba(2, 255, 51, 0.08)';
+                    } else {
+                        link.style.color = '';
+                        link.style.background = '';
+                    }
+                });
+            }
+
+            // навигация
+            document.querySelectorAll('.app-nav__link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    if (page === 'main') currentPage = 'main';
+                    else if (page === 'courses') currentPage = 'courses';
+                    else if (page === 'profile') currentPage = 'profile';
+                    updatePage();
+                });
+            });
+
+            updatePage();
+        })();
+    </script>
+</body>
+</html>
